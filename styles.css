@@ -229,3 +229,116 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-bubu { animation: none !important; }
 }
+
+/* V1.0.4 — Living World refinement */
+.hero {
+  min-height: clamp(440px, 48vw, 620px);
+  background-size: cover;
+  background-position: center 58%;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 26px 64px rgba(54, 73, 47, .20);
+}
+/* Keep the illustration colorful; place only a soft readability veil behind text. */
+.hero:before {
+  background:
+    radial-gradient(ellipse at 18% 24%, rgba(255, 249, 239, .22) 0%, rgba(255, 249, 239, .10) 30%, transparent 55%),
+    linear-gradient(0deg, rgba(25, 43, 31, .34) 0%, rgba(25, 43, 31, .08) 18%, transparent 39%);
+}
+.hero:after {
+  background:
+    radial-gradient(ellipse at 76% 12%, rgba(255, 239, 171, .14), transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,.025), transparent 42%);
+}
+.hero-copy {
+  max-width: 55%;
+  padding: clamp(34px, 5vw, 70px);
+}
+.hero-copy h1 { color: #554454; text-shadow: 0 2px 16px rgba(255, 250, 242, .92); }
+.hero-copy p, .hero-date { color: #6f5d6b; text-shadow: 0 1px 12px rgba(255, 250, 242, .96); }
+.hero-bubu {
+  right: 7%;
+  bottom: 27px;
+  width: min(36%, 420px);
+  max-height: 56%;
+  filter: drop-shadow(0 7px 5px rgba(37, 48, 31, .25))
+          drop-shadow(0 18px 17px rgba(37, 48, 31, .22));
+  animation: companionBob 6.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.character-ground {
+  right: 10%;
+  bottom: 24px;
+  width: 27%;
+  height: 21px;
+  background: radial-gradient(ellipse, rgba(30, 42, 25, .38) 0%, rgba(30, 42, 25, .16) 48%, transparent 76%);
+  filter: blur(6px);
+  animation: groundBreath 6.4s ease-in-out infinite;
+}
+.garden-foreground {
+  z-index: 5;
+  left: -1%;
+  bottom: -1px;
+  width: 102%;
+  max-height: 35%;
+  object-fit: fill;
+  filter: drop-shadow(0 -8px 16px rgba(34, 48, 29, .18));
+  transform-origin: center bottom;
+  animation: foregroundSway 15s ease-in-out infinite;
+}
+.hero-bottom { z-index: 6; }
+.garden-atmosphere { z-index: 3; }
+.petal { opacity: .72; filter: drop-shadow(0 2px 3px rgba(97, 75, 89, .18)); }
+.petal-one { animation-duration: 19s; }
+.petal-two { animation-duration: 24s; }
+.petal-three { animation-duration: 21s; }
+.petal-four { animation-duration: 26s; }
+.petal-five { animation-duration: 23s; }
+.firefly { box-shadow: 0 0 12px 4px rgba(255, 240, 157, .58); }
+@keyframes groundBreath {
+  0%, 100% { transform: scaleX(1); opacity: .88; }
+  50% { transform: scaleX(.91); opacity: .68; }
+}
+@keyframes foregroundSway {
+  0%, 100% { transform: translateX(0) scale(1); }
+  50% { transform: translateX(.25%) scale(1.003); }
+}
+/* A wider content canvas on landscape tablets and large displays. */
+@media (min-width: 681px) {
+  .app { max-width: 1600px; padding-left: clamp(22px, 3vw, 56px); padding-right: clamp(22px, 3vw, 56px); }
+  .hero { min-height: clamp(460px, 43vw, 660px); }
+  .two-col { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+}
+@media (min-width: 1101px) {
+  .hero { min-height: min(66vh, 680px); }
+  .app { max-width: 1600px; }
+}
+@media (max-width: 760px) {
+  .hero { min-height: 390px; height: clamp(390px, 105vw, 490px); background-position: 56% center; }
+  .hero:before {
+    background: radial-gradient(ellipse at 22% 20%, rgba(255,249,241,.25), transparent 52%),
+                linear-gradient(0deg, rgba(25,43,31,.34), transparent 36%);
+  }
+  .hero-copy { max-width: 78%; padding: 34px 24px; }
+  .hero-bubu { right: 2%; bottom: 27px; width: 47%; max-height: 43%; }
+  .character-ground { right: 7%; width: 37%; bottom: 23px; }
+  .garden-foreground { width: 118%; left: -9%; max-height: 28%; }
+}
+@media (max-width: 430px) {
+  .hero { height: 360px; min-height: 360px; }
+  .hero-copy { max-width: 82%; padding: 28px 18px; }
+  .hero-bubu { width: 49%; bottom: 25px; }
+  .garden-foreground { width: 145%; left: -22%; max-height: 25%; }
+}
+/* Reserve enough scrolling room so fixed navigation never covers the final cards. */
+#main { padding-bottom: calc(184px + env(safe-area-inset-bottom)); scroll-padding-bottom: calc(184px + env(safe-area-inset-bottom)); }
+.bottom-nav { bottom: calc(10px + env(safe-area-inset-bottom)); padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
+.motion-off .hero-bubu,
+.motion-off .character-ground,
+.motion-off .garden-foreground,
+.motion-off .petal,
+.motion-off .firefly,
+.motion-off .hero { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubu, .character-ground, .garden-foreground, .petal, .firefly { animation: none !important; }
+}
