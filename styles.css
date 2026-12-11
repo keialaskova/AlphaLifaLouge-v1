@@ -90,3 +90,142 @@
   #main{padding-bottom:calc(120px + env(safe-area-inset-bottom));}
 }
 @media(prefers-reduced-motion:reduce){.character-ground{filter:none}.petal,.firefly{display:none!important}}
+
+
+/* V1.0.3 — Immersive garden, natural depth, and responsive tablet layout */
+.hero {
+  min-height: clamp(430px, 43vw, 590px);
+  background-position: center 56%;
+  border-radius: clamp(24px, 2.4vw, 34px);
+  box-shadow: 0 24px 60px rgba(64, 76, 48, .18);
+}
+/* Keep the garden vivid: a small readability veil only behind the greeting. */
+.hero:before {
+  background:
+    linear-gradient(90deg,
+      rgba(255, 249, 241, .43) 0%,
+      rgba(255, 249, 241, .22) 27%,
+      rgba(255, 249, 241, .06) 48%,
+      transparent 68%),
+    linear-gradient(0deg, rgba(31, 48, 36, .34), transparent 29%);
+}
+.hero:after {
+  background:
+    radial-gradient(ellipse at 76% 12%, rgba(255, 238, 165, .16), transparent 32%),
+    linear-gradient(115deg, transparent 34%, rgba(255,255,255,.035) 50%, transparent 66%);
+}
+.hero-copy {
+  max-width: 56%;
+  padding: clamp(38px, 5vw, 68px);
+}
+.hero-copy h1,
+.hero-copy p,
+.hero-date {
+  text-shadow: 0 2px 16px rgba(255, 250, 242, .96), 0 1px 2px rgba(255,255,255,.72);
+}
+.hero-bubu {
+  right: 7.5%;
+  bottom: 25px;
+  width: min(36%, 410px);
+  max-height: 55%;
+  z-index: 4;
+  filter: drop-shadow(0 7px 5px rgba(40, 48, 32, .24))
+          drop-shadow(0 18px 17px rgba(40, 48, 32, .20));
+  animation: companionBob 5.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.character-ground {
+  z-index: 3;
+  right: 10%;
+  bottom: 24px;
+  width: 27%;
+  height: 22px;
+  background: radial-gradient(ellipse, rgba(35,45,29,.36) 0%, rgba(35,45,29,.17) 48%, transparent 76%);
+  filter: blur(6px);
+}
+.garden-foreground {
+  z-index: 5;
+  width: 100%;
+  max-height: 34%;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: drop-shadow(0 -7px 14px rgba(34, 48, 29, .16));
+}
+.hero-bottom { z-index: 6; }
+@keyframes companionBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.petal { animation-timing-function: cubic-bezier(.38,.02,.62,.98); }
+.petal-one { animation-duration: 17s; }
+.petal-two { animation-duration: 21s; }
+.petal-three { animation-duration: 19s; }
+.petal-four { animation-duration: 23s; }
+.petal-five { animation-duration: 20s; }
+.hero[data-scene="afternoon"]:before {
+  background: linear-gradient(90deg, rgba(255,249,241,.38), rgba(255,249,241,.12) 35%, transparent 68%),
+              linear-gradient(0deg, rgba(31,48,36,.30), transparent 29%);
+}
+.hero[data-scene="evening"]:before {
+  background: linear-gradient(90deg, rgba(255,239,225,.48), rgba(255,226,208,.20) 36%, transparent 70%),
+              linear-gradient(0deg, rgba(55,39,48,.42), transparent 34%);
+}
+.hero[data-scene="night"] .hero-copy h1,
+.hero[data-scene="night"] .hero-copy p,
+.hero[data-scene="night"] .hero-date { text-shadow: 0 2px 16px rgba(18,26,46,.9); }
+
+/* Fixed navigation now has a matching content-safe zone on every screen. */
+#main {
+  padding-bottom: calc(164px + env(safe-area-inset-bottom));
+  scroll-padding-bottom: calc(164px + env(safe-area-inset-bottom));
+}
+.app { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.bottom-nav {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(700px, calc(100% - 32px));
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+}
+
+/* Tablet landscape: use the available canvas instead of a narrow centered column. */
+@media (min-width: 681px) and (max-width: 1100px) {
+  .app {
+    width: 100%;
+    max-width: none;
+    padding-left: clamp(24px, 4vw, 58px);
+    padding-right: clamp(24px, 4vw, 58px);
+  }
+  .topbar { max-width: none; }
+  .hero {
+    height: clamp(430px, 53vw, 570px);
+    min-height: 0;
+    background-position: center 57%;
+  }
+  .hero-copy { max-width: 55%; padding: clamp(38px, 5vw, 62px); }
+  .hero-copy h1 { font-size: clamp(38px, 5vw, 58px); }
+  .hero-bubu { width: min(35%, 360px); right: 6%; bottom: 27px; }
+  .garden-foreground { max-height: 35%; }
+  .two-col { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+}
+@media (min-width: 1101px) {
+  .app { max-width: 1480px; }
+  .hero { height: clamp(500px, 42vw, 640px); }
+  .two-col { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+}
+@media (max-width: 680px) {
+  .hero { min-height: 0; height: clamp(350px, 105vw, 440px); background-position: 56% center; }
+  .hero:before {
+    background: linear-gradient(90deg, rgba(255,249,241,.52), rgba(255,249,241,.24) 42%, rgba(255,249,241,.04) 76%, transparent),
+                linear-gradient(0deg, rgba(31,48,36,.34), transparent 30%);
+  }
+  .hero-copy { max-width: 76%; padding: 32px 22px; }
+  .hero-copy h1 { font-size: clamp(32px, 8vw, 44px); }
+  .hero-bubu { width: 46%; right: 1%; bottom: 25px; max-height: 43%; }
+  .character-ground { right: 7%; width: 37%; bottom: 22px; }
+  .garden-foreground { width: 118%; left: -9%; max-height: 27%; }
+  .bottom-nav { width: calc(100% - 22px); }
+  #main { padding-bottom: calc(178px + env(safe-area-inset-bottom)); }
+  .app { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubu { animation: none !important; }
+}
