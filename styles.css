@@ -4,3 +4,47 @@
 @media(max-width:390px){.hero{height:255px}.hero-copy{padding:27px 18px}.hero h1{font-size:29px}.hero-copy p{font-size:12px}.hero-bubu{width:45%}.module-card{padding:10px;gap:8px}.module-card img{width:39px;height:39px}.module-card strong{font-size:12px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.today-chip{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @keyframes ambientGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.08)}}
+
+/* V1.0.1 — Living Garden homepage */
+.app{width:min(1240px,100%);padding-left:clamp(18px,3vw,42px);padding-right:clamp(18px,3vw,42px)}
+.topbar{max-width:1160px;margin-left:auto;margin-right:auto}
+#view-home{position:relative}
+.hero{height:clamp(390px,42vw,540px);border-radius:30px;isolation:isolate;overflow:hidden;background-size:cover;background-position:center 55%;box-shadow:0 22px 55px #6d52651c;border:1px solid #ffffffa8;transition:background-image .7s ease,filter .7s ease}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#fff9f1ef 0%,#fff9f1b8 32%,#fff9f12b 58%,transparent 76%),linear-gradient(0deg,#293b3338,transparent 34%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 70% 18%,#fff7c62b,transparent 34%);mix-blend-mode:screen;pointer-events:none}
+.hero-copy{position:relative;z-index:4;padding:clamp(34px,5vw,64px);max-width:54%}
+.hero-copy h1{font-size:clamp(34px,4.3vw,56px);line-height:1.08;max-width:520px;text-shadow:0 2px 14px #fff9}
+.hero-copy p{font-size:clamp(13px,1.3vw,16px);max-width:340px;line-height:1.65}
+.hero-date{margin-top:22px;font-size:12px}
+.hero-bubu{z-index:4;right:7%;bottom:34px;width:min(37%,390px);max-height:53%;object-position:center bottom;filter:drop-shadow(0 13px 15px #43344330)}
+.garden-foreground{position:absolute;z-index:3;left:0;right:0;bottom:0;width:100%;height:auto;max-height:31%;object-fit:fill;pointer-events:none;filter:drop-shadow(0 -5px 12px #293c2520)}
+.hero-bottom{z-index:5;padding:15px 24px;background:linear-gradient(transparent,#26382e78);font-size:11px}
+.garden-atmosphere{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.petal{position:absolute;top:-12%;color:#fff1f7;text-shadow:0 2px 8px #8b587455;font-size:19px;opacity:.8;animation:petalDrift 14s linear infinite}
+.petal-one{left:18%;animation-delay:-3s}.petal-two{left:53%;font-size:13px;animation-delay:-9s;animation-duration:18s}.petal-three{left:78%;font-size:16px;animation-delay:-6s;animation-duration:16s}
+.firefly{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff5b0;box-shadow:0 0 9px 3px #fff0a777;opacity:0;animation:fireflyGlow 4s ease-in-out infinite}
+.firefly-one{left:64%;top:35%}.firefly-two{left:83%;top:56%;animation-delay:1.4s}.firefly-three{left:48%;top:67%;animation-delay:2.7s}
+@keyframes petalDrift{0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}12%{opacity:.85}55%{transform:translate3d(65px,230px,0) rotate(190deg)}100%{transform:translate3d(-35px,560px,0) rotate(360deg);opacity:0}}
+@keyframes fireflyGlow{0%,100%{opacity:0;transform:scale(.65)}45%,60%{opacity:.9;transform:scale(1.25)}}
+.hero[data-scene="morning"] .firefly,.hero[data-scene="afternoon"] .firefly{display:none}
+.hero[data-scene="night"]:before{background:linear-gradient(90deg,#22283bdc 0%,#28334c9c 38%,#28334c27 72%),linear-gradient(0deg,#111b2b88,transparent 45%)}
+.hero[data-scene="night"] .hero-copy,.hero[data-scene="night"] .hero-copy h1,.hero[data-scene="night"] .hero-copy p,.hero[data-scene="night"] .hero-date{color:#fff5e9;text-shadow:0 2px 14px #18223899}
+.hero[data-scene="night"] .eyebrow{color:#f6dbe8}
+.hero[data-scene="night"] .petal{color:#e8e4ff;text-shadow:0 2px 10px #d8d0ff99}
+.hero[data-scene="evening"]:before{background:linear-gradient(90deg,#fff0e8df 0%,#ffe5d6a1 38%,#fff1e51a 74%),linear-gradient(0deg,#4a344b66,transparent 40%)}
+.welcome-strip{margin-top:20px;background:#fffdf0e8;border-color:#e9e5cb;box-shadow:0 10px 28px #61734a13}
+.section-head{margin-top:32px}
+.stats{gap:16px;margin-bottom:20px}
+.stat{padding:19px 20px;border-radius:20px;box-shadow:0 10px 26px #7a674d12}
+.stat strong{font-size:23px}
+.two-col{gap:18px;grid-template-columns:1.08fr .92fr}
+.panel{border-radius:23px;box-shadow:0 12px 32px #6b654b12;background:#fffdf2ed}
+.focus-panel{background:linear-gradient(145deg,#fffdf3f2,#f8f7e9ed);border-color:#e9e7d5}
+.quick-panel{background:linear-gradient(145deg,#fffaf0f2,#fff4f6ed)}
+.garden-note{background:linear-gradient(105deg,#f1f7df,#fff2e8 52%,#fff0f5);border-color:#e8ead5}
+.bottom-nav{width:min(620px,calc(100% - 28px));box-shadow:0 14px 40px #4c5a4024}
+@media(min-width:1100px){.two-col{grid-template-columns:1.15fr .85fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:450px}.panel{padding:24px}}
+@media(max-width:760px){.app{padding:0 14px 110px}.hero{height:390px;border-radius:25px;background-position:56% center}.hero:before{background:linear-gradient(90deg,#fff9f1ed 0%,#fff9f1b0 48%,#fff9f11c 82%),linear-gradient(0deg,#293b334d,transparent 34%)}.hero-copy{padding:35px 24px;max-width:76%}.hero-copy h1{font-size:clamp(31px,7vw,43px)}.hero-bubu{right:1%;bottom:30px;width:47%;max-height:40%}.garden-foreground{max-height:24%;width:125%;left:-12%}.hero-bottom{padding:12px 16px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:13px 10px}.stat strong{font-size:18px}.two-col{grid-template-columns:1fr}.section-head{margin-top:26px}}
+@media(max-width:430px){.hero{height:350px}.hero-copy{padding:28px 18px;max-width:78%}.hero-bubu{width:49%;bottom:27px}.garden-foreground{width:145%;left:-22%;max-height:23%}.hero-date{margin-top:13px}.stats{gap:7px}.stat{grid-template-columns:25px 1fr;padding:11px 8px}.stat-icon{width:25px;height:25px}.stat small{font-size:8px}.stat strong{font-size:15px}}
+.motion-off .petal,.motion-off .firefly,.motion-off .hero{animation:none!important}
+@media(prefers-reduced-motion:reduce){.petal,.firefly{display:none!important}}
