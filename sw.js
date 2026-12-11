@@ -1,4 +1,4 @@
-const CACHE = 'alphalifalouge-v1-0-1-shell';
+const CACHE = 'alphalifalouge-v1-0-2-shell';
 const CORE = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './assets/garden-morning.webp', './assets/garden-afternoon.webp',
